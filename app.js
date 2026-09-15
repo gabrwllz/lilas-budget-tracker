@@ -8,6 +8,7 @@ import {
   openTransactionModal,
 } from "./js/dialogs.js";
 import { closeModal, toast } from "./js/modal.js";
+import { bindPeriodNavigation } from "./js/periodNavigation.js";
 import { $ } from "./js/utils.js";
 import { createStore } from "./js/store.js";
 import { renderApp } from "./js/views.js";
@@ -48,17 +49,6 @@ const actions = {
   },
 };
 
-function shiftPeriod(direction) {
-  const { id, isNewPeriod } = store.shiftPeriod(direction);
-  const carry =
-    isNewPeriod &&
-    direction > 0 &&
-    confirm("Reporter le restant de cette période vers la nouvelle ?");
-  store.ensurePeriod(id, carry);
-  store.setSelectedPeriod(id);
-  refresh();
-}
-
 function initialize() {
   if (!store.state.settings.initialized || !store.state.categories.length) {
     openSettings(store, refresh, { isFirstOpening: true });
@@ -71,8 +61,7 @@ function initialize() {
     refresh();
   }
 
-  $("#previousPeriod").addEventListener("click", () => shiftPeriod(-1));
-  $("#nextPeriod").addEventListener("click", () => shiftPeriod(1));
+  bindPeriodNavigation(store, refresh);
   $("#periodSelector").addEventListener("click", () =>
     openPeriodPicker(store, refresh),
   );

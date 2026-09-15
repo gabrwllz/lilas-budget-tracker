@@ -1,4 +1,9 @@
-import { FREQUENCY_LABELS, PALETTE } from "./constants.js";
+import {
+  FREQUENCY_LABELS,
+  INITIAL_CATEGORIES,
+  PALETTE,
+  USER_NAME_PLACEHOLDER,
+} from "./constants.js";
 import { closeModal, showModal, toast } from "./modal.js";
 import {
   createId,
@@ -8,8 +13,6 @@ import {
   $,
   money,
 } from "./utils.js";
-
-const USER_NAME_PLACEHOLDER = "Ex. Gabrielle ou Gabrielle Bouchard";
 
 export function openTransactionModal(store, categoryId, type, refresh) {
   const category = store.categoryById(categoryId);
@@ -154,12 +157,9 @@ export function openSettings(store, refresh, { isFirstOpening = false } = {}) {
     if (isFirstOpening) {
       store.updateSettings(payrollSettings);
       store.state.periods = {};
-      store.state.categories = [
-        { id: "home", name: "Épicerie", defaultAmount: 160, icon: "⌂" },
-        { id: "fun", name: "Plaisir", defaultAmount: 177, icon: "✦" },
-        { id: "transport", name: "Transport", defaultAmount: 33, icon: "♢" },
-        { id: "other", name: "Autre", defaultAmount: 27.51, icon: "⋯" },
-      ];
+      store.state.categories = INITIAL_CATEGORIES.map((category) => ({
+        ...category,
+      }));
     } else {
       store.updatePayrollSettings(payrollSettings, {
         scope: $("#settingsScope").value,

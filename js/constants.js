@@ -1,4 +1,12 @@
 export const STORAGE_KEY = "lilas-budget-data";
+export const USER_NAME_PLACEHOLDER = "Ex. Gabrielle ou Gabrielle Bouchard";
+
+export const INITIAL_CATEGORIES = [
+  { id: "home", name: "Épicerie", defaultAmount: 160, icon: "⌂" },
+  { id: "fun", name: "Plaisir", defaultAmount: 177, icon: "✦" },
+  { id: "transport", name: "Transport", defaultAmount: 33, icon: "♢" },
+  { id: "other", name: "Autre", defaultAmount: 27.51, icon: "⋯" },
+];
 
 export const PALETTE = [
   { icon: "⌂", accent: "#d9486d", tint: "#ffd6df" },
@@ -14,4 +22,8 @@ export const FREQUENCY_LABELS = {
   biweekly: "Aux 2 semaines",
   semimonthly: "Deux fois par mois",
   monthly: "Chaque mois",
+};
+
+export const PERIOD_MESSAGES = {
+  carryBalance: "Reporter le restant de cette période vers la nouvelle ?",
 };
