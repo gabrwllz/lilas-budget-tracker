@@ -5,6 +5,7 @@ import {
   USER_NAME_PLACEHOLDER,
 } from "./constants.js";
 import { closeModal, showModal, toast } from "./modal.js";
+import { modalHeader } from "./modalTemplates.js";
 import {
   createId,
   dateKey,
@@ -13,6 +14,10 @@ import {
   $,
   money,
 } from "./utils.js";
+
+function dateField(id, value) {
+  return `<div class="date-field"><span class="date-field-value" data-date-value="${id}">${formatDate(value, { day: "numeric", month: "short", year: "numeric" })}</span><input id="${id}" class="date-field-input" required type="date" value="${value}" aria-label="Date"></div>`;
+}
 
 export function openTransactionModal(store, categoryId, type, refresh) {
   const category = store.categoryById(categoryId);
@@ -132,7 +137,7 @@ export function openSettings(store, refresh, { isFirstOpening = false } = {}) {
       )
       .join(
         "",
-      )}</select></div><div class="field"><label for="nextPayday">${isFirstOpening ? "Date de la prochaine paie" : "Date d’une paie connue"}</label><input id="nextPayday" required type="date" value="${nextPayday}"></div>${payrollFields}<p class="form-note">${note}</p><button class="primary-button" type="submit">${submitLabel}</button></form>`,
+      )}</select></div><div class="field"><label for="nextPayday">${isFirstOpening ? "Date de la prochaine paie" : "Date d’une paie connue"}</label>${dateField("nextPayday", nextPayday)}</div>${payrollFields}<p class="form-note">${note}</p><button class="primary-button" type="submit">${submitLabel}</button></form>`,
     { dismissOnBackdrop: !isFirstOpening },
   );
   if (!isFirstOpening) {
@@ -144,6 +149,12 @@ export function openSettings(store, refresh, { isFirstOpening = false } = {}) {
       if (!isCurrent) $("#resetCurrent").checked = false;
     });
   }
+  $("#nextPayday").addEventListener("input", (event) => {
+    $(`[data-date-value="${event.target.id}"]`).textContent = formatDate(
+      event.target.value,
+      { day: "numeric", month: "short", year: "numeric" },
+    );
+  });
   $("#settingsForm").addEventListener("submit", (event) => {
     event.preventDefault();
     const payrollSettings = {
@@ -215,7 +226,7 @@ export function openPeriodPicker(store, refresh) {
 
 export function openProfileSetup(store, refresh) {
   showModal(
-    `<div class="modal-header"><div><span class="eyebrow">Personnalisation</span><h2>Comment t’appelles-tu ?</h2></div></div><form id="profileForm" class="form-grid"><div class="field"><label for="profileName">Ton nom</label><input id="profileName" required placeholder="${USER_NAME_PLACEHOLDER}"></div><p class="form-note">Ton nom sert seulement à créer tes initiales dans l’icône de l’app.</p><button class="primary-button" type="submit">Continuer</button></form>`,
+    `${modalHeader("Personnalisation", "Comment t’appelles-tu ?", { closable: false })}<form id="profileForm" class="form-grid"><div class="field"><label for="profileName">Ton nom</label><input id="profileName" required placeholder="${USER_NAME_PLACEHOLDER}"></div><p class="form-note">Ton nom sert seulement à créer tes initiales dans l’icône de l’app.</p><button class="primary-button" type="submit">Continuer</button></form>`,
   );
   $("#profileForm").addEventListener("submit", (event) => {
     event.preventDefault();
